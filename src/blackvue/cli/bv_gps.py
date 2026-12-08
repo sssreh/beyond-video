@@ -58,7 +58,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         prog="bv-gps",
         description=(
-            "Fetch a BlackVue camera's current GPS reading live, over "
+            "Fetch a BlackVue camera's last known GPS fix, live, over "
             "blackvue_livedata.cgi, while connected to one of its "
             "configured endpoints (see bv-config(1)), or a bare "
             "--host for a camera that hasn't been set up with "

@@ -2,7 +2,7 @@
 
 ## NAME
 
-`bv-gps` - fetch a BlackVue camera's current GPS reading live
+`bv-gps` - fetch a BlackVue camera's last known GPS fix, live
 
 ## SYNOPSIS
 
@@ -18,9 +18,11 @@ bv-gps [--config-dir DIR] [--timeout SECONDS] [--no-address]
 
 It prints the fix as a coordinate pair pasteable straight into Google Maps' own search box, a clickable Google Maps link, and (unless `--no-address` is given) a reverse-geocoded street address, looked up via the same Nominatim service `bv-export`'s `trip_info.txt` uses.
 
-`ID` and `--host` are mutually exclusive - exactly one is required. Endpoints configured in `bv-config` are tried in order; `--host` skips `bv-config` entirely and tries just that one address, no `--config-dir` lookup involved - handy for probing a list of candidate IPs (e.g. from `scan_blackvue_endpoints.py`) one at a time without setting each one up as a full camera first. Either way, the connection only works while the camera is actually reachable - typically while connected to its own WiFi AP - not after the fact and not remotely, since `blackvue_livedata.cgi` only reports the camera's *current* position, not a history.
+`ID` and `--host` are mutually exclusive - exactly one is required. Endpoints configured in `bv-config` are tried in order; `--host` skips `bv-config` entirely and tries just that one address, no `--config-dir` lookup involved - handy for probing a list of candidate IPs (e.g. from `scan_blackvue_endpoints.py`) one at a time without setting each one up as a full camera first. Either way, the connection only works while the camera is actually reachable - typically while connected to its own WiFi AP - not after the fact and not remotely, since `blackvue_livedata.cgi` has no history to query after the fact - it only ever reports whichever GPS fix the camera's receiver last latched onto, live, right now.
 
 If the camera currently has no GPS fix, it reports `(0.0, 0.0)` on this feed rather than anything meaningful - `bv-gps` treats that reading as "no fix" and says so, rather than printing a false location out in the Atlantic.
+
+There is a third case this feed does not distinguish from a genuine live fix, though: a receiver that *had* a fix and then lost it (moved out of satellite view - parked hard up against a building, under cover, in an urban canyon with reflective buildings nearby, etc.) keeps reporting that last fix indefinitely, not `(0.0, 0.0)` and not anything else recognizable as stale - `blackvue_livedata.cgi` carries no freshness or validity flag of its own. `bv-gps` cannot tell "this is a fresh live fix" apart from "this is however old the receiver's last fix was"; treat a reading for a camera that has been parked and stationary for a while with that in mind, especially near buildings or trees, where the last fix before signal loss can itself already be skewed by multipath reflection.
 
 `--snap` adds a live camera snapshot per direction (Front/Rear/Interior by default), saved to `--output`, alongside the normal GPS reading above rather than instead of it: the coordinates/Maps-link/address lines print first, then the snapshot report. The GPS side is best-effort here - if the camera has no fix yet, or the GPS feed errors, that's just a warning, not a failure; the snapshot still runs and `--snap`'s own exit code is what the command reports. This is the exact same capture `bv-snap(1)`'s own standalone command does (which has no GPS reading to report at all); `--snap` here just saves reaching for a second command when you're already invoking `bv-gps`. See `bv-snap(1)` for the snapshot behavior itself (per-direction drop-on-failure, filename format, etc.) - it's identical either way.
 

@@ -985,7 +985,7 @@
     <a class="tab{{ ' active' if request.url.path == '/' else '' }}" href="/">Home</a>
     {% if user.role == "owner" %}
     <a class="tab{{ ' active' if request.url.path == '/jobs/bv-config' else '' }}" href="/jobs/bv-config">Set up camera</a>
-    <a class="tab{{ ' active' if request.url.path == '/jobs/bv-gps' else '' }}" href="/jobs/bv-gps">GPS Current loc</a>
+    <a class="tab{{ ' active' if request.url.path == '/jobs/bv-gps' else '' }}" href="/jobs/bv-gps">GPS Last Known Position</a>
     <a class="tab{{ ' active' if request.url.path == '/jobs/bv-download' else '' }}" href="/jobs/bv-download">Download recordings</a>
     <a class="tab{{ ' active' if request.url.path == '/jobs/bv-ls' else '' }}" href="/jobs/bv-ls">List recordings</a>
     <a class="tab{{ ' active' if request.url.path == '/jobs/bv-generate' else '' }}" href="/jobs/bv-generate">Generate assets</a>

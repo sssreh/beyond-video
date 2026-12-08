@@ -224,7 +224,7 @@ TTS_VOICE_CACHE_SECONDS = 300
 # command's tab in base.html's <nav class="tabs">.
 JOB_NEW_LABELS = {
     "bv-config": "Set up camera",
-    "bv-gps": "GPS Current loc",
+    "bv-gps": "GPS Last Known Position",
     "bv-download": "Download recordings",
     "bv-ls": "List recordings",
     "bv-generate": "Generate assets",
